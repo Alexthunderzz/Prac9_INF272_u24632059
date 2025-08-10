@@ -1,0 +1,25 @@
+﻿@{
+    ViewBag.Title = "Insert";
+}
+<main aria-labelledby="title">
+    <h2 id="title">Insert a new member.</h2>
+
+    @using (Html.BeginForm("DoInsert", "Home", FormMethod.Post))
+    {
+        <label>Member Name</label><br />
+        @Html.TextBox("name", null, new { @class = "form-control", maxlength = "50", pattern = "^[A-Za-z ]+$", title = "Only letters allowed", Required = "required", @type = "text" });
+
+        <label>Club Name</label><br />
+        @Html.TextBox("club", null, new { @class = "form-control", maxlength = "50", pattern = "^[A-Za-z ]+$", title = "Only letters allowed", Required = "required", @type = "text" });
+
+        <label>Age</label><br />
+        @Html.TextBox("age", null, new { @class = "form-control", Required = "required", min = "18", @type = "number" });
+
+        <label>Fee</label><br />
+        @Html.TextBox("fee", null, new { @class = "form-control", Required = "required", min = "1", maxlength = "10", @type = "number" });
+
+        <button type="submit">Add</button>
+    }
+
+
+</main>
